@@ -13,7 +13,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers, status: 204 });
     if (request.method === "GET") {
       const { results } = await env.REVIEWS.prepare(
-        "SELECT id, name, context, rating, body FROM reviews ORDER BY id DESC"
+        "SELECT id, name, context, rating, body FROM reviews WHERE approved = 1 ORDER BY id DESC"
       ).all();
       return reply(results);
     }
@@ -48,7 +48,7 @@ export default {
       return reply({ error: "Invalid review fields" }, 400);
     }
     const review = await env.REVIEWS.prepare(
-      "INSERT INTO reviews (name, context, body, rating) VALUES (?, ?, ?, ?) RETURNING id, name, context, body, rating"
+      "INSERT INTO reviews (name, context, body, rating, approved) VALUES (?, ?, ?, ?, 1) RETURNING id, name, context, body, rating"
     ).bind(name, context, body, rating).first();
     return reply({ submitted: true, review }, 201);
   }

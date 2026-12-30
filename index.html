@@ -143,8 +143,8 @@ main section { scroll-margin-top:105px; }
 <a class="project project-link" href="projects/honeyguard.html"><small>Cybersecurity</small><h3>HoneyGuard</h3><p>Controlled honeypot lab with live WebSocket streaming and Elastic dashboards. Presented at Omni Pulse.</p></a>
 <a class="project project-link" href="projects/ummahconnect.html"><small>Best Beginner · TechNisaHacks</small><h3>UmmahConnect</h3><p>Community discovery app with profiles, events, RSVPs, and messaging on Firebase.</p></a>
 <a class="project project-link" href="projects/ornibot.html"><small>HTML, CSS, and JavaScript</small><h3>Ornibot</h3><p>Hand-coded website for a robotic butterfly.</p></a>
-<a class="project project-link" href="projects/women-in-engineering.html"><small>TypeScript</small><h3>Humber Women in Engineering</h3><p>Website for the club I lead at Humber.</p></a>
-<a class="project project-link" href="projects/gaci-online.html"><small>Faculty software</small><h3>GACI Online</h3><p>Software for faculty.</p></a>
+<a class="project project-link" href="projects/women-in-engineering.html"><small>TypeScript</small><h3>Humber Women in Engineering</h3><p>I built our club’s website to help students discover events, meet the team and join.</p></a>
+<a class="project project-link" href="projects/gaci-online.html"><small>Faculty software</small><h3>GACI Online</h3><p>I tested faculty workflows and helped develop improvements to Humber’s GACI web app.</p></a>
 </div></section>
 <section id="reviews">
 <p class="reviews-kicker">Kind words</p><h2>What people say</h2>
@@ -153,12 +153,12 @@ main section { scroll-margin-top:105px; }
 <h3>Worked with Rida?</h3><p>Share a note about her work and professionalism.</p>
 <label><input aria-label="Your name" placeholder="Your name" name="name" required maxlength="80" autocomplete="name"></label>
 <label><input aria-label="Role or how you know Rida (optional)" placeholder="Role or how you know Rida (optional)" name="context" maxlength="120"></label>
-<fieldset><legend class="visually-hidden">Rating</legend><div class="rating">
+<fieldset><legend class="visually-hidden">Rating</legend><div class="rating" aria-describedby="score-label">
 <label><input type="radio" name="rating" value="1" aria-label="1 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="rating" value="2" aria-label="2 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="rating" value="3" aria-label="3 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="rating" value="4" aria-label="4 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="rating" value="5" aria-label="5 out of 5 stars" checked><span aria-hidden="true">★</span></label>
-</div></fieldset>
+<output id="score-label" style="align-self:center;margin-left:8px">5 / 5</output></div></fieldset>
 <label><textarea aria-label="Your review or comment" placeholder="Your review or comment…" name="body" rows="4" required maxlength="1000"></textarea></label>
 <button type="submit" class="button primary" disabled>Post review</button>
-<p id="review-status" role="status">Your name, rating, and comment will be visible to visitors.</p>
+<p id="review-status" role="status">Your name, role, rating and comment will appear publicly when you post.</p>
 </form>
 <div id="reviews-feed" class="reviews-feed" aria-live="polite"><p class="empty">Loading reviews…</p></div>
 </div></section>
@@ -204,8 +204,14 @@ motion.addEventListener("change", refreshTyping);
 document.addEventListener("visibilitychange", refreshTyping);
 refreshTyping();
 
+</script>
+<script src="assets/hop.js"></script>
+<script>
 const form = document.getElementById("review-form");
 const endpoint = form.dataset.endpoint;
+const scoreLabel = document.getElementById("score-label");
+form.addEventListener("change", () => scoreLabel.textContent = form.elements.rating.value + " / 5");
+form.addEventListener("reset", () => scoreLabel.textContent = "5 / 5");
 const reviewStatus = document.getElementById("review-status");
 const feed = document.getElementById("reviews-feed");
 const post = form.querySelector('button[type="submit"]');
@@ -294,6 +300,7 @@ form.addEventListener("submit", async event => {
     const result = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(15000),
       body: JSON.stringify(review)
     });
     const receipt = await result.json();
