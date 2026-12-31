@@ -30,21 +30,21 @@
       canvas{display:block;background:linear-gradient(#261427,#562642);border-radius:14px;margin:8px 0;width:100%}
       p{font-size:12px;text-align:center;margin:8px 0 2px}
       @media(max-width:959px), (max-height:520px) {
-        :host{position:static;display:block;margin:0 auto;width:min(92%,440px)}
+        :host{position:static;display:block;margin:0 auto;width:min(92%,354px)}
         section{position:static;transform:none;box-sizing:border-box;width:100%;max-height:none;
-          display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px 14px;align-items:center;
+          display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:center;
           padding:12px;overflow:hidden;transition:none}
         section[inert]{display:none}
         header{grid-column:1/-1}
-        canvas{grid-row:2/4;margin:0;max-width:218px;justify-self:center;touch-action:pan-y}
-        footer{display:grid;grid-template-columns:1fr 1fr;align-self:end}
+        canvas{margin:0;height:auto;aspect-ratio:192/248;touch-action:pan-y}
+        footer{display:grid;grid-template-columns:1fr 1fr;gap:10px}
         footer button{height:54px;padding:0;font-size:21px;border-radius:17px}
         header button{min-width:44px;min-height:44px}
         p{align-self:start;font-size:13px;line-height:1.4;margin:0}
         #open{z-index:30;right:env(safe-area-inset-right,0px)}
       }
-      @media(max-width:360px){section{grid-template-columns:minmax(0,1fr) 94px;gap:8px;padding:9px}}
-      @media(max-width:959px) and (max-height:480px){canvas{max-width:137px}}
+      @media(max-width:360px){section{gap:8px;padding:9px}}
+      @media(max-height:600px){:host{max-width:clamp(186px,calc(75svh - 116px),334px)} section{padding:8px;gap:6px} footer button{height:44px} header b{font-size:14px}}
     </style>
     <button id="open" hidden aria-label="Play Star Hop" title="Play Star Hop"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>Play</button>
     <section inert>
@@ -131,7 +131,14 @@
   }
   reset();
   draw();
-  show(true);
+  const compact=matchMedia('(max-width:959px), (pointer:coarse) and (max-height:520px)');
+  function syncProjectGame(){
+    const hide=!hero && compact.matches;
+    host.style.display=hide?'none':'';
+    show(!hide);
+  }
+  syncProjectGame();
+  if(!hero) compact.addEventListener('change',syncProjectGame);
   launch.onclick=()=>{
     show(true,true);
     if(getComputedStyle(host).position==='static')host.scrollIntoView({block:'center'});
