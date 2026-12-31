@@ -45,8 +45,6 @@
     }
   }
 
-  const button = document.getElementById("background-motion");
-  let paused = motion.matches;
   let frame;
   let time = 0;
   let lastFrame = 0;
@@ -61,23 +59,12 @@
 
   function updateMotion() {
     cancelAnimationFrame(frame);
-    const label = paused ? "Play moving background" : "Pause moving background";
-    button.textContent = paused ? "▶" : "⏸";
-    button.setAttribute("aria-label", label);
-    button.title = label;
-    if (!paused && !document.hidden) {
+    if (!motion.matches && !document.hidden) {
       lastFrame = performance.now();
       frame = requestAnimationFrame(animate);
     }
   }
-  button.addEventListener("click", () => {
-    paused = !paused;
-    updateMotion();
-  });
-  motion.addEventListener("change", () => {
-    paused = motion.matches;
-    updateMotion();
-  });
+  motion.addEventListener("change", updateMotion);
   document.addEventListener("visibilitychange", updateMotion);
   resize();
   function resize() {
@@ -89,6 +76,5 @@
     draw(time);
   }
   new ResizeObserver(resize).observe(canvas);
-  button.hidden = false;
   updateMotion();
 })();

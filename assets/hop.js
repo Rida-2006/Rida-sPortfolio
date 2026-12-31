@@ -5,21 +5,33 @@
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `
     <style>
-      :host{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;font:14px system-ui;color:#fff1fa}
+      :host{position:fixed;right:0;top:50%;z-index:40;font:14px system-ui;color:#fff1fa}
       button,section{background:#321b30;color:inherit;border:1px solid #bf789d;border-radius:22px;box-shadow:0 6px 24px #18061e33}
       button{font:600 14px system-ui;cursor:pointer;padding:11px 15px;touch-action:none}
       button:hover,button:focus-visible,button:active{background:#914061}
-      section{padding:12px;width:192px;max-height:80dvh;overflow:auto}
+      section{position:absolute;right:12px;top:50%;transform:translateY(-50%);transition:transform .32s ease,visibility .32s;
+        padding:12px;width:clamp(176px,min(calc(var(--game-space) - 54px),65dvh - 100px),320px);
+        max-height:86dvh;overflow:auto;box-shadow:0 14px 44px #13071133}
+      section[inert]{transform:translate(110%,-50%);visibility:hidden}
+      header,canvas{touch-action:pan-y;cursor:grab}
+      header b{font-size:16px}
+      #open{margin-right:12px;border-radius:999px;padding:12px 18px;background:#ffc5df;color:#321b30;border:1px solid #fff0f7;box-shadow:0 4px 18px #210c2038}
+      #open:not([hidden]){display:flex;align-items:center;gap:8px}
+      #open:hover,#open:focus-visible{background:#ffe3ef}
+      #open{position:fixed;right:0;bottom:max(16px,env(safe-area-inset-bottom))}
+      #close{font-size:18px}
+      output{color:#ffe598;font-weight:700}
+      @media(prefers-reduced-motion:reduce){section{transition:none}}
       header,footer{display:flex;align-items:center;justify-content:space-between;gap:5px}
       header button{padding:7px 10px}
       footer button{flex:1;font-size:18px}
       canvas{display:block;background:linear-gradient(#261427,#562642);border-radius:14px;margin:8px 0;width:100%}
       p{font-size:12px;text-align:center;margin:8px 0 2px}
-      @media(max-width:600px){section{width:154px}}
+      @media(max-width:959px){section{width:min(220px,70vw)} :host{top:60%} section{max-height:70dvh}}
     </style>
-    <button id="open">✦ Play</button>
-    <section hidden>
-      <header><b>Star Hop</b><output>0</output><button id="pause" aria-label="Pause">Ⅱ</button><button id="close" aria-label="Close game">×</button></header>
+    <button id="open" hidden aria-label="Play Star Hop" title="Play Star Hop"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>Play</button>
+    <section inert>
+      <header><b>Star Hop</b><output>0</output><button id="pause" aria-label="Pause">Ⅱ</button><button id="close" aria-label="Close Star Hop" title="Close game">×</button></header>
       <canvas width="384" height="496" tabindex="0" aria-label="Bounce up the platforms. Steer with left and right arrows."></canvas>
       <footer><button aria-label="Move left">←</button><button aria-label="Move right">→</button></footer>
       <p>Hold arrows to steer</p>
@@ -57,6 +69,13 @@
         tiles.push({x:Math.max(25,Math.min(167,top.x+(Math.random()<.5?-1:1)*(34+Math.random()*42))),y:top.y-44,id:top.id+1});
       }
     }
+    draw();
+    if(y>270){
+      ended=true; run(false);
+      get("p").textContent="Score "+score+" · Press ↻ to retry";
+    } else frame=requestAnimationFrame(tick);
+  }
+  function draw(){
     ctx.clearRect(0,0,192,248);
     ctx.fillStyle='#e7acc8';
     for(let i=1;i<32;i++)ctx.fillRect(i*73%192,i*i*11%248,1.4,1.4);
@@ -73,10 +92,6 @@
     ctx.closePath();ctx.fill();ctx.shadowBlur=0;
     ctx.fillStyle='#321b30';
     for(const dx of [-3,2])ctx.fillRect(x+dx,y-12,1.6,3);
-    if(y>270){
-      ended=true; run(false);
-      get('p').textContent='Score '+score+' · Press ↻ to retry';
-    } else frame=requestAnimationFrame(tick);
   }
   function run(on){
     cancelAnimationFrame(frame);running=on;dir=0;
@@ -85,20 +100,58 @@
     pause.setAttribute('aria-label',ended?'Replay':on?'Pause':'Resume');
     if(on){last=performance.now();frame=requestAnimationFrame(tick)}
   }
-  launch.onclick=()=>{launch.hidden=true;panel.hidden=false;reset();board.focus({preventScroll:true});run(true)};
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  function show(open,manual=false){
+    panel.toggleAttribute('inert',!open);
+    launch.hidden=open;
+
+    document.body.classList.toggle('with-game',open);
+    run(open && (manual || !reduced.matches));
+    if(manual){
+
+      (open?board:launch).focus({preventScroll:true});
+    }
+  }
+  reset();
+  draw();
+  show(true);
+  launch.onclick=()=>show(true,true);
   pause.onclick=()=>run(!running);
-  get('#close').onclick=()=>{run(false);panel.hidden=true;launch.hidden=false;launch.focus({preventScroll:true})};
+  get('#close').onclick=()=>show(false,true);
+  for(const handle of [get('header'),board,launch]){
+    let start;
+    handle.addEventListener('pointerdown',e=>{
+      if(e.target.closest('button') && handle!==launch)return;
+      start=e.clientX;
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointerup',e=>{
+      if(start===undefined)return;
+      const dx=e.clientX-start;
+      start=undefined;
+      if(handle===launch && dx < -32)show(true,true);
+      if(handle!==launch && dx > 40)show(false,true);
+    });
+    handle.addEventListener('pointercancel',()=>start=undefined);
+  }
   root.querySelectorAll('footer button').forEach((b,i)=>{
-    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dir=i?1:-1};
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);if(!running)run(true);dir=i?1:-1};
     b.onlostpointercapture=()=>dir=0;
   });
-  panel.onkeydown=e=>{
+  const steer=e=>{
+    if(panel.hasAttribute('inert') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
     if(e.key==='Escape')get('#close').click();
     if(['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();dir=e.key==='ArrowLeft'?-1:1;
+      e.preventDefault();if(!running)run(true);dir=e.key==='ArrowLeft'?-1:1;
     }
   };
-  panel.onkeyup=()=>dir=0;
+  panel.onkeydown=steer;
+  window.addEventListener('keydown',e=>{
+    if(e.target===document.body || e.target===document.documentElement)steer(e);
+  });
+  window.addEventListener('keyup',e=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key))dir=0;
+  });
   panel.onfocusout=()=>dir=0;
   window.addEventListener('blur',()=>{if(running)run(false)});
 })();

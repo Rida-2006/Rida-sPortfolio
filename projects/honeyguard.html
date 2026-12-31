@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Controlled honeypot lab with live WebSocket streaming and Elastic dashboards. Presented at Omni Pulse.">
+<meta name="description" content="A honeypot-based cybersecurity platform designed to capture, monitor and analyze suspicious network activity.">
 <title>HoneyGuard | Rida Fathima</title>
 <script src="../assets/theme.js"></script>
 <style>
@@ -120,9 +120,28 @@ main section { scroll-margin-top:105px; }
 </style>
 <link rel="stylesheet" href="../assets/aurora.css">
 <script defer src="../assets/aurora.js"></script>
+<link rel="stylesheet" href="../assets/portfolio.css">
+<script defer src="../assets/technologies.js"></script>
 </head>
 <body>
 <canvas class="aurora" aria-hidden="true"></canvas>
-<div class="top"><nav class="wrap" aria-label="Portfolio navigation"><a class="wordmark" href="../index.html">Rida Fathima</a><div class="links"><a href="../index.html#work">Back to projects</a><button id="background-motion" type="button" class="button theme-switch" hidden></button><button id="theme" type="button" class="button theme-switch" aria-label="Switch color theme" hidden>☾</button></div></nav></div>
-<main class="wrap project-detail"><section><p class="muted">Cybersecurity</p><h1>HoneyGuard</h1><p class="lead">HoneyGuard gives a controlled cybersecurity lab a way to observe how its honeypot responds to approved tests.</p><h2>About the project</h2><p>The panel validates HTTP responses and streams execution events to a live terminal. The honeypot records incoming HTTP requests. A separate system analyzes them and groups similar activity, so the sensor can focus on collecting evidence.</p><h2>From requests to patterns</h2><p>At OmniPulse Tech 2026, we showed how Elastic dashboards help investigators explore the traffic. They can compare where requests came from, spot repeated behavior and connect it to known tactics using MITRE ATT&amp;CK.</p></section></main>
+<div class="top"><nav class="wrap" aria-label="Portfolio navigation"><a class="wordmark" href="../index.html">Rida Fathima</a><div class="nav-pages"><a href="../index.html#work">Back to projects</a></div>
+<div class="nav-tools">
+<a class="resume-link" href="../assets/Rida-Fathima-Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Résumé
+<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+<button id="theme" type="button" class="button theme-switch" aria-label="Switch color theme" hidden>☾</button></div></nav></div>
+<main class="wrap project-detail"><section>
+<p class="muted">Cybersecurity · Threat Intelligence · Security Engineering</p>
+<h1>HoneyGuard</h1>
+<p class="lead">A honeypot-based cybersecurity platform designed to capture, monitor and analyze suspicious network activity.</p>
+
+<h2>About the project &amp; my contribution</h2>
+<p>I contributed to developing a cybersecurity platform that captures incoming HTTP requests and analyzes suspicious activity through a centralized monitoring system. I worked on implementing 20 CVE-based detection tripwires, developing backend APIs, integrating Elasticsearch and building an interactive monitoring dashboard.</p>
+<p>Our team showcased HoneyGuard at OmniPulse Tech 2026, demonstrating how security events can be analyzed and mapped to the MITRE ATT&amp;CK framework.</p>
+<h2>What I learned</h2>
+<p>I learned how honeypots support threat intelligence and how security teams collect, correlate and investigate suspicious activity. This project strengthened my understanding of HTTP communication, vulnerability management, real-time monitoring, security architecture and the importance of separating data collection from analysis.</p>
+<h2>Technologies</h2>
+<ul class="pills technologies" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>React</li><li>Elasticsearch</li><li>Elastic Stack</li><li>REST APIs</li><li>MITRE ATT&amp;CK</li></ul>
+</section></main>
+<script src="../assets/hop.js"></script>
 <footer>© 2026 Rida Fathima</footer></body></html>

@@ -120,19 +120,33 @@ main section { scroll-margin-top:105px; }
 </style>
 <link rel="stylesheet" href="assets/aurora.css">
 <script defer src="assets/aurora.js"></script>
+<link rel="stylesheet" href="assets/portfolio.css">
+<script defer src="assets/technologies.js"></script>
 </head><body>
 <canvas class="aurora" aria-hidden="true"></canvas>
-<div class="top"><nav class="wrap" aria-label="Portfolio navigation"><a class="wordmark" href="#home">Rida Fathima</a><div class="links"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><button id="background-motion" type="button" class="button theme-switch" hidden></button><button id="theme" type="button" class="button theme-switch" aria-label="Switch color theme" hidden>☾</button></div></nav></div>
+<div class="top"><nav class="wrap" aria-label="Portfolio navigation"><a class="wordmark" href="#home">Rida Fathima</a><div class="nav-pages"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+<div class="nav-tools">
+<a class="resume-link" href="assets/Rida-Fathima-Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Résumé
+<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+<button id="theme" type="button" class="button theme-switch" aria-label="Switch color theme" hidden>☾</button></div></nav></div>
 <header id="home"><div class="wrap hero">
 <p class="muted">Hello, I’m</p><h1>Rida <em>Fathima</em></h1>
 <p class="hero-role"><button id="type-toggle" type="button" aria-label="Pause changing introduction">I <em id="typed-role" aria-hidden="true">work in the cloud</em></button></p>
 <p class="visually-hidden">My work spans cloud computing, software testing, secure systems, and Women in Engineering leadership.</p>
-<p class="lead">I’m an Information Systems Engineering student at Humber Polytechnic, specializing in Data Security. My interests span cloud computing, software testing, and secure systems.<br><strong>I’m looking for a 12–16 month co-op starting in May 2027.</strong></p>
+<p class="lead">I love figuring out how systems work, how they break, and how to make them better.
+
+I’m an Information Systems Engineering student at Humber Polytechnic specializing in Data Security, exploring the intersection of cybersecurity, software engineering, cloud computing and AI.
+
+Currently seeking a 12–16 month co-op starting May 2027.<br></p>
 <div class="links"><a class="button" href="https://github.com/Rida-2006?tab=repositories">GitHub</a><a class="button" href="https://www.linkedin.com/in/rida-fathima-204228314/">LinkedIn</a><a class="button" href="mailto:ridafathima345@gmail.com">Email</a></div>
 </div></header>
 <main class="wrap">
-<section id="about"><h2>A little about me</h2><p class="lead">I enjoy understanding how technology works and making it easier for people to use. I want to help build reliable, secure systems where software, infrastructure, and security meet.</p>
-<ul class="pills" aria-label="Technical skills"><li>Python</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>React</li><li>Next.js</li><li>FastAPI</li><li>AWS</li><li>Azure</li><li>Linux</li><li>Docker</li><li>Elasticsearch</li><li>Git</li><li>Raspberry Pi</li></ul></section>
+<section id="about"><h2>A little about me</h2><p class="lead">I'm someone who learns best by building. Whether it's developing software for faculty, building cybersecurity tools, training machine learning models or turning an idea into a working prototype at a hackathon, I enjoy taking on challenges that push me beyond what I already know.
+</p><p class="lead">
+Beyond the screen, I serve as President of Humber Women in Engineering, where I bring students and industry professionals together, organize technical events and create opportunities for aspiring engineers.
+
+I'm naturally curious, always experimenting and probably already thinking about my next project.</p>
+<ul class="pills technologies" aria-label="Technical skills"><li>Python</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>React</li><li>Next.js</li><li>FastAPI</li><li>AWS</li><li>Azure</li><li>Linux</li><li>Docker</li><li>Elasticsearch</li><li>Git</li><li>Raspberry Pi</li></ul></section>
 <section id="experience"><h2>Where I’ve been</h2><ol class="jobs" aria-label="Experience timeline">
 <li class="job"><h3>Cloud Computing Lab Assistant</h3><p>Humber Polytechnic · FAST Cloud Computing Lab. AWS and Azure support, secure device setup, and the GACI web app.</p><small>2026–present</small></li>
 <li class="job"><h3>President</h3><p>Humber Women in Engineering · Lead a 10-member executive team and organize events, panels, and partnerships.</p><small>2026–present</small></li>
@@ -140,11 +154,12 @@ main section { scroll-margin-top:105px; }
 <li class="job"><h3>IT &amp; Admin Intern</h3><p>World Kongers Organization</p><small>2025–2026</small></li>
 </ol><div class="awards-window" tabindex="0" aria-label="Scrolling awards and training"><div class="awards-track"><ul class="pills" aria-label="Awards and training"><li>Dean’s Honour List</li><li>DMG MORI Leadership Scholarship</li><li>IGNITE Leadership Scholarship</li><li>Google Cybersecurity certificates</li><li>AWS Cloud 101</li></ul><ul class="pills" aria-hidden="true"><li>Dean’s Honour List</li><li>DMG MORI Leadership Scholarship</li><li>IGNITE Leadership Scholarship</li><li>Google Cybersecurity certificates</li><li>AWS Cloud 101</li></ul></div></div></section>
 <section id="work"><h2>Projects</h2><div class="grid">
-<a class="project project-link" href="projects/honeyguard.html"><small>Cybersecurity</small><h3>HoneyGuard</h3><p>Controlled honeypot lab with live WebSocket streaming and Elastic dashboards. Presented at Omni Pulse.</p></a>
-<a class="project project-link" href="projects/ummahconnect.html"><small>Best Beginner · TechNisaHacks</small><h3>UmmahConnect</h3><p>Community discovery app with profiles, events, RSVPs, and messaging on Firebase.</p></a>
-<a class="project project-link" href="projects/ornibot.html"><small>HTML, CSS, and JavaScript</small><h3>Ornibot</h3><p>Hand-coded website for a robotic butterfly.</p></a>
-<a class="project project-link" href="projects/women-in-engineering.html"><small>TypeScript</small><h3>Humber Women in Engineering</h3><p>I built our club’s website to help students discover events, meet the team and join.</p></a>
-<a class="project project-link" href="projects/gaci-online.html"><small>Faculty software</small><h3>GACI Online</h3><p>I tested faculty workflows and helped develop improvements to Humber’s GACI web app.</p></a>
+<a class="project project-link" href="projects/gaci-online.html"><small>Full-Stack Development · Software Testing · DevOps</small><h3>GACI Online</h3><p>A web application designed to streamline academic data management and course reporting for faculty at Humber Polytechnic.</p></a>
+<a class="project project-link" href="projects/honeyguard.html"><small>Cybersecurity · Threat Intelligence · Security Engineering</small><h3>HoneyGuard</h3><p>A honeypot-based cybersecurity platform designed to capture, monitor and analyze suspicious network activity.</p></a>
+<a class="project project-link" href="projects/ummahconnect.html"><small>Full-Stack Development · Cloud Integration · Best Beginner at TechNisaHacks</small><h3>UmmahConnect</h3><p>A community engagement platform that helps users discover events, build connections and participate in their local community.</p></a>
+<a class="project project-link" href="projects/ornibot.html"><small>Robotics · Embedded Systems · Web Development</small><h3>Ornibot</h3><p>A bio-inspired robotic butterfly combining mechanical design, electronics, embedded programming and web development.</p></a>
+<a class="project project-link" href="projects/women-in-engineering.html"><small>Web Development · Leadership · Community Engagement</small><h3>Humber Women in Engineering</h3><p>A dedicated website connecting engineering students with professional development opportunities, events and industry partnerships.</p></a>
+<a class="project project-link" href="projects/trustengine-ai.html"><small>Machine Learning · Predictive Analytics · Artificial Intelligence</small><h3>TrustEngine AI</h3><p>An AI-powered predictive maintenance system that estimates the remaining useful life of aircraft engines using historical sensor data.</p></a>
 </div></section>
 <section id="reviews">
 <p class="reviews-kicker">Kind words</p><h2>What people say</h2>
@@ -168,7 +183,7 @@ main section { scroll-margin-top:105px; }
 const role = document.getElementById("typed-role");
 const typeToggle = document.getElementById("type-toggle");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const phrases = ["work in the cloud", "build secure systems", "develop software", "teach robotics", "lead Women in Engineering"];
+const phrases = ["work in the cloud", "build secure systems", "develop software", "teach robotics", "lead Women in Engineering", "test software" , "own an Online Business"];
 let phrase = 0, deleting = true, timer, paused = false;
 function schedule(delay) {
   clearTimeout(timer);
