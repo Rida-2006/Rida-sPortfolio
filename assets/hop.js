@@ -1,7 +1,9 @@
 (() => {
   const host = document.createElement('aside');
   host.setAttribute('aria-label', 'Mini game');
-  document.body.append(host);
+  const hero=document.getElementById('home');
+  if(hero) hero.after(host);
+  else document.querySelector('main').after(host);
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `
     <style>
@@ -27,7 +29,22 @@
       footer button{flex:1;font-size:18px}
       canvas{display:block;background:linear-gradient(#261427,#562642);border-radius:14px;margin:8px 0;width:100%}
       p{font-size:12px;text-align:center;margin:8px 0 2px}
-      @media(max-width:959px){section{width:min(220px,70vw)} :host{top:60%} section{max-height:70dvh}}
+      @media(max-width:959px), (max-height:520px) {
+        :host{position:static;display:block;margin:0 auto;width:min(92%,440px)}
+        section{position:static;transform:none;box-sizing:border-box;width:100%;max-height:none;
+          display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px 14px;align-items:center;
+          padding:12px;overflow:hidden;transition:none}
+        section[inert]{display:none}
+        header{grid-column:1/-1}
+        canvas{grid-row:2/4;margin:0;max-width:218px;justify-self:center;touch-action:pan-y}
+        footer{display:grid;grid-template-columns:1fr 1fr;align-self:end}
+        footer button{height:54px;padding:0;font-size:21px;border-radius:17px}
+        header button{min-width:44px;min-height:44px}
+        p{align-self:start;font-size:13px;line-height:1.4;margin:0}
+        #open{z-index:30;right:env(safe-area-inset-right,0px)}
+      }
+      @media(max-width:360px){section{grid-template-columns:minmax(0,1fr) 94px;gap:8px;padding:9px}}
+      @media(max-width:959px) and (max-height:480px){canvas{max-width:137px}}
     </style>
     <button id="open" hidden aria-label="Play Star Hop" title="Play Star Hop"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>Play</button>
     <section inert>
@@ -115,7 +132,10 @@
   reset();
   draw();
   show(true);
-  launch.onclick=()=>show(true,true);
+  launch.onclick=()=>{
+    show(true,true);
+    if(getComputedStyle(host).position==='static')host.scrollIntoView({block:'center'});
+  };
   pause.onclick=()=>run(!running);
   get('#close').onclick=()=>show(false,true);
   for(const handle of [get('header'),board,launch]){
@@ -129,7 +149,7 @@
       if(start===undefined)return;
       const dx=e.clientX-start;
       start=undefined;
-      if(handle===launch && dx < -32)show(true,true);
+      if(handle===launch && dx < -32)launch.click();
       if(handle!==launch && dx > 40)show(false,true);
     });
     handle.addEventListener('pointercancel',()=>start=undefined);
@@ -153,5 +173,9 @@
     if(['ArrowLeft','ArrowRight'].includes(e.key))dir=0;
   });
   panel.onfocusout=()=>dir=0;
+  document.addEventListener('focusin',e=>{
+    if(e.target.matches('textarea,input'))host.style.visibility='hidden';
+  });
+  document.addEventListener('focusout',()=>host.style.removeProperty('visibility'));
   window.addEventListener('blur',()=>{if(running)run(false)});
 })();
